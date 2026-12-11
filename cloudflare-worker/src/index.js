@@ -13,8 +13,8 @@ export default {
       request.headers.get("Upgrade")?.toLowerCase() === "websocket";
 
     if (isWebSocket) {
-      const id = env.SIGNALING_ROOM.idFromName("single-global-pair");
-      const room = env.SIGNALING_ROOM.get(id);
+      const id = env.SIGNALING_COORDINATOR.idFromName("global-two-peer-pair");
+      const room = env.SIGNALING_COORDINATOR.get(id);
       return room.fetch(request);
     }
 
@@ -34,7 +34,7 @@ export default {
  * Coordinates WebRTC signaling for at most two connected browsers.
  * File bytes never pass through this class; they travel over WebRTC DataChannel.
  */
-export class SignalingRoom extends DurableObject {
+export class SignalingCoordinator extends DurableObject {
   async fetch(request) {
     if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
       return new Response("Expected a WebSocket upgrade request.", {
@@ -111,9 +111,17 @@ export class SignalingRoom extends DurableObject {
   }
 
   webSocketClose(socket, code, reason) {
-    // Cloudflare auto-replies to valid Close frames with this compatibility date.
-    // close() is retained to ensure the accepted WebSocket is finalized.
-    socket.close(code, reason);
+    // Acknowledge valid close frames as required by the Hibernation WebSocket API.
+    if (
+      code >= 1000 &&
+      code < 5000 &&
+      ![1004, 1005, 1006, 1015].includes(code)
+    ) {
+      socket.close(code, reason);
+    } else {
+      socket.close();
+    }
+
     this.notifyPeerDisconnected(socket);
   }
 
