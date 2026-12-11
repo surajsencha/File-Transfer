@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "file-transfer",
   "main": "src/index.js",
+  "workers_dev": true,
   "compatibility_date": "2026-12-11",
   "observability": {
     "enabled": true
