@@ -2,6 +2,8 @@
 
 A simple browser-based file transfer app that connects two peers directly. Files travel over a WebRTC data channel; a small WebSocket server coordinates the peer connection.
 
+**Live demo:** [file-transfer-mocha.vercel.app](https://file-transfer-mocha.vercel.app/)
+
 ## What It Does
 
 Choose a file in the browser and send it to the other connected peer. The app displays connection status and upload/download progress.
