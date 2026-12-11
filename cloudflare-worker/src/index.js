@@ -110,7 +110,17 @@ export class SignalingRoom extends DurableObject {
     }
   }
 
-  webSocketClose(socket) {
+  webSocketClose(socket, code, reason) {
+    // Complete the WebSocket close handshake when the peer sends a Close frame.
+    // Code 1006 represents an abnormal disconnect and must not be sent in close().
+    if (code !== 1006 && socket.readyState !== WebSocket.CLOSED) {
+      try {
+        socket.close(code, reason);
+      } catch {
+        // The runtime may already have completed the close handshake.
+      }
+    }
+
     this.notifyPeerDisconnected(socket);
   }
 
