@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "file-transfer-signaling",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SIGNALING_ROOM",
+        "class_name": "SignalingRoom"
+      }
+    ]
+  },
+  "exports": {
+    "SignalingRoom": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}
