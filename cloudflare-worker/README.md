@@ -52,3 +52,7 @@ Replace the placeholder with your actual Cloudflare Workers subdomain. Apply it 
 ## Important
 
 The existing Express backend remains in `backend/` and can still be used locally. The Cloudflare Worker is a separate deployment target and intentionally keeps the original one-pair-at-a-time behavior. This Worker only relays signaling; WebRTC connectivity across some networks may also require STUN/TURN servers.
+
+## Automatic deployments
+
+Workers Builds is connected to the `main` branch with `/cloudflare-worker` as its root directory. Each new commit pushed to `main` triggers a production build and deployment.
