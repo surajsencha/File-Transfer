@@ -110,16 +110,12 @@ export class SignalingRoom extends DurableObject {
     }
   }
 
-  webSocketClose(socket, code) {
-    // 1006 is an abnormal disconnect: no Close frame was received to acknowledge.
-    if (code !== 1006 && socket.readyState !== WebSocket.CLOSED) {
-      try {
-        // The runtime auto-replies to valid Close frames on this compatibility date.
-        // Calling close() is safe and also supports older runtime behavior.
-        socket.close();
-      } catch {
-        // The runtime may already have completed the close handshake.
-      }
+  webSocketClose(socket, code, reason) {
+    // Abnormal disconnects (1006) have no Close frame to acknowledge.
+    if (code >= 1000 && code < 5000 && ![1004, 1005, 1006, 1015].includes(code)) {
+      socket.close(code, reason);
+    } else {
+      socket.close();
     }
 
     this.notifyPeerDisconnected(socket);
