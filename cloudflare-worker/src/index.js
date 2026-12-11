@@ -110,11 +110,12 @@ export class SignalingRoom extends DurableObject {
     }
   }
 
-  webSocketClose(socket, code, reason) {
-    // Complete the WebSocket close handshake when the peer sends a Close frame.
-    // Reply without a status code so reserved or non-sendable codes are not echoed.
-    if (socket.readyState !== WebSocket.CLOSED) {
+  webSocketClose(socket, code) {
+    // 1006 is an abnormal disconnect: no Close frame was received to acknowledge.
+    if (code !== 1006 && socket.readyState !== WebSocket.CLOSED) {
       try {
+        // The runtime auto-replies to valid Close frames on this compatibility date.
+        // Calling close() is safe and also supports older runtime behavior.
         socket.close();
       } catch {
         // The runtime may already have completed the close handshake.
