@@ -15,7 +15,7 @@
     ]
   },
   "exports": {
-    "SignalingRoom": {
+    "SignalingCoordinator": {
       "type": "durable-object",
       "storage": "sqlite"
     }
