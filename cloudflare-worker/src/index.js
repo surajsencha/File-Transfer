@@ -111,11 +111,14 @@ export class SignalingRoom extends DurableObject {
   }
 
   webSocketClose(socket, code, reason) {
-    // Abnormal disconnects (1006) have no Close frame to acknowledge.
-    if (code >= 1000 && code < 5000 && ![1004, 1005, 1006, 1015].includes(code)) {
-      socket.close(code, reason);
-    } else {
-      socket.close();
+    // An abnormal disconnect (1006) has no Close frame to acknowledge.
+    if (code !== 1006) {
+      // Only 1000 and application-defined 3000-4999 codes can be echoed.
+      if (code === 1000 || (code >= 3000 && code <= 4999)) {
+        socket.close(code, reason);
+      } else {
+        socket.close();
+      }
     }
 
     this.notifyPeerDisconnected(socket);
