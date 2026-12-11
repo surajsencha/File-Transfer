@@ -9,8 +9,8 @@
   "durable_objects": {
     "bindings": [
       {
-        "name": "SIGNALING_ROOM",
-        "class_name": "SignalingRoom"
+        "name": "SIGNALING_COORDINATOR",
+        "class_name": "SignalingCoordinator"
       }
     ]
   },
